@@ -1,0 +1,121 @@
+CREATE TABLE Employee(
+	NID         VARCHAR(14)  PRIMARY KEY,
+    Fname       VARCHAR(50)  NOT NULL,
+    Minit       VARCHAR(50)  NOT NULL,
+    Lname       VARCHAR(50)  NOT NULL,
+    Sex         VARCHAR(6)   NOT NULL CHECK (Sex IN ('male', 'female')),
+    BDate       DATE         NOT NULL,
+    Salary      INT          CHECK (Salary > 7000),
+    Job_title   VARCHAR(50)  NOT NULL,
+    email       VARCHAR(100) UNIQUE NOT NULL,
+    phone       VARCHAR(15)  UNIQUE NOT NULL,
+    City        VARCHAR(50)  NOT NULL,
+    Street      VARCHAR(100) NOT NULL,
+    Building_No VARCHAR(10)  NOT NULL,
+    trainer_ID  VARCHAR(14)  DEFAULT NULL,
+    FOREIGN KEY (trainer_ID)
+        REFERENCES Employee (NID)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+
+CREATE TABLE Dependent(
+	NID          VARCHAR(14) NOT NULL,
+    name         VARCHAR(50) NOT NULL,
+    Sex          VARCHAR(10) NOT NULL CHECK (Sex IN ('male', 'female')),
+    BDate        DATE        NOT NULL,
+    Relationship VARCHAR(30) NOT NULL,
+    PRIMARY KEY (NID, name),
+        FOREIGN KEY (NID)
+        REFERENCES Employee (NID)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+)ENGINE=InnoDB;
+
+CREATE TABLE Customer(
+    Customer_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Fname       VARCHAR(50) NOT NULL,
+    Minit       VARCHAR(50)  NOT NULL,
+    Lname       VARCHAR(50)  NOT NULL,
+	email       VARCHAR(100) UNIQUE NOT NULL,
+    City        VARCHAR(50)  NOT NULL,
+    Street      VARCHAR(100) NOT NULL,
+    Building_No VARCHAR(10)  NOT NULL
+  )ENGINE=InnoDB;
+
+CREATE TABLE Customer_Phone(
+    Customer_ID INT         NOT NULL,
+    Phone       VARCHAR(15)  UNIQUE NOT NULL,
+    PRIMARY KEY (Customer_ID, Phone),
+    FOREIGN KEY (Customer_ID)
+        REFERENCES Customer (Customer_ID)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+)ENGINE=InnoDB;
+
+CREATE TABLE Orders(
+    Order_ID    INT AUTO_INCREMENT PRIMARY KEY,
+    Order_date  DATE         NOT NULL DEFAULT (CURRENT_DATE),
+    Status      VARCHAR(20)  NOT NULL DEFAULT 'Pending',
+    Notes       VARCHAR(255) DEFAULT NULL,
+    Customer_ID INT          NOT NULL,
+    FOREIGN KEY (Customer_ID)
+        REFERENCES Customer (Customer_ID)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE
+)ENGINE=InnoDB;
+
+CREATE TABLE Products(
+    Product_ID     INT AUTO_INCREMENT PRIMARY KEY,
+    Product_name   VARCHAR(50)   UNIQUE NOT NULL,
+    Unit_price     DECIMAL(10,2) CHECK (Unit_price>0),
+    Stock_quantity INT DEFAULT 0 CHECK (Stock_quantity>=0)          
+)ENGINE=InnoDB;
+
+CREATE TABLE Order_items(
+	Order_ID	   INT		     NOT NULL,
+    Product_ID     INT           NOT NULL,
+    Unit_price     DECIMAL(10,2) CHECK (Unit_price>0),
+    Quantity       INT           CHECK (Quantity>=1),
+    PRIMARY KEY (Order_ID,Product_ID),
+    FOREIGN KEY (Order_ID)
+		REFERENCES Orders (Order_ID)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+	FOREIGN KEY (Product_ID)
+         REFERENCES Products (Product_ID)
+         ON DELETE RESTRICT
+         ON UPDATE CASCADE
+)ENGINE=InnoDB;
+
+CREATE TABLE Shipping_labels(
+    Label_ID        INT AUTO_INCREMENT PRIMARY KEY,
+    Order_ID        INT UNIQUE NOT NULL,
+    Tracking_number VARCHAR(20) NOT NULL,
+    Carrier         VARCHAR(20) NOT NULL,
+    FOREIGN KEY (Order_ID)
+		REFERENCES Orders (Order_ID)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+)ENGINE=InnoDB;
+
+CREATE TABLE Supplier(
+    Sup_ID    INT AUTO_INCREMENT PRIMARY KEY,
+    name      VARCHAR(50)   UNIQUE NOT NULL,
+    phone     VARCHAR(50)   UNIQUE NOT NULL
+    )ENGINE=InnoDB;
+
+CREATE TABLE Supply(
+	Sup_ID   	   INT		     NOT NULL,
+    Product_ID     INT           NOT NULL,
+    Supply_Date    DATE NOT NULL DEFAULT (CURRENT_DATE),
+    PRIMARY KEY (Sup_ID,Product_ID),
+    FOREIGN KEY (Sup_ID)
+		REFERENCES Supplier (Sup_ID)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+	FOREIGN KEY (Product_ID)
+         REFERENCES Products (Product_ID)
+         ON DELETE RESTRICT
+         ON UPDATE CASCADE
+)ENGINE=InnoDB;
