@@ -17,10 +17,10 @@ INSERT INTO EMPLOYEE (NID, FNAME, MINIT, LNAME, SEX, BDATE, SALARY, JOB_TITLE, E
 INSERT INTO DEPENDENT (NID, NAME, SEX, BDATE, RELATIONSHIP) VALUES
 ('29504120200101', 'Adam ElGamal', 'MALE', '2020-05-11', 'Son'),
 ('29504120200101', 'Layla ElGamal', 'FEMALE', '2022-09-18', 'Daughter'),
-('29504120200101', 'Rania ElGamal', 'FEMALE', '1996-03-07', 'Spouse'),
+('29504120200101', 'Rania Mohammad', 'FEMALE', '1996-03-07', 'Spouse'),
 ('29608190100202', 'Hany Nassar', 'MALE', '1994-07-22', 'Spouse'),
 ('29608190100202', 'Yassin Nassar', 'MALE', '2023-01-15', 'Son'),
-('29411031200303', 'Noha Mansour', 'FEMALE', '1995-11-30', 'Spouse'),
+('29411031200303', 'Noha Kamel', 'FEMALE', '1995-11-30', 'Spouse'),
 ('29411031200303', 'Zein Mansour', 'MALE', '2021-08-04', 'Son'),
 ('29802250200404', 'Mervat Abdelrahman', 'FEMALE', '1971-04-19', 'Mother'),
 ('29907102100505', 'Khaled ElShazly', 'MALE', '1968-12-02', 'Father'),
