@@ -1,4 +1,4 @@
-# database-project
+# Introduction to Databases Final Project
 # Electronics Store Database
 
 This project is a MySQL database for an electronics retail store. It keeps track of employees, customers, products, suppliers, orders, and shipping details.
