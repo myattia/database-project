@@ -1,7 +1,7 @@
 use project ;
 START TRANSACTION ;
 INSERT INTO ORDERS (NOTES, CUSTOMER_ID) VALUES
-('Call me when you have arrived' , 1) ;
+('Call me when you arrive' , 1) ;
 INSERT INTO  ORDER_ITEMS (ORDER_ID, PRODUCT_ID, UNIT_PRICE, QUANTITY) VALUES
 (LAST_INSERT_ID() , 15 , 8900.00 , 2) ;
 UPDATE PRODUCTS 
