@@ -1,51 +1,51 @@
--- List each customer with their order IDs and order dates
+-- 1. List each customer with their order IDs and order dates
 USE project;
 SELECT c.CUSTOMER_ID, c.FNAME, c.LNAME, o.ORDER_ID, o.ORDER_DATE
 FROM CUSTOMER c
 JOIN ORDERS o ON c.CUSTOMER_ID = o.CUSTOMER_ID
 ORDER BY c.CUSTOMER_ID, o.ORDER_ID;
 
--- Count total orders per customer
+-- 2. Count total orders per customer
 SELECT c.CUSTOMER_ID, c.FNAME, c.LNAME, COUNT(o.ORDER_ID) AS TOTAL_ORDERS
 FROM CUSTOMER c
 LEFT JOIN ORDERS o ON c.CUSTOMER_ID = o.CUSTOMER_ID
 GROUP BY c.CUSTOMER_ID, c.FNAME, c.LNAME;
 
--- Count total customers
+-- 3. Count total customers
 SELECT COUNT(*) AS TOTAL_CUSTOMERS FROM CUSTOMER;
 
--- Count total products
+-- 4. Count total products
 SELECT COUNT(*) AS TOTAL_PRODUCTS FROM PRODUCTS;
 
--- Show stock quantity for each product
+-- 5.Show stock quantity for each product
 SELECT PRODUCT_ID, PRODUCT_NAME, STOCK_QUANTITY
 FROM PRODUCTS;
 
--- Show unit price for each product
+-- 6. Show unit price for each product
 SELECT PRODUCT_ID, PRODUCT_NAME,  UNIT_PRICE
 FROM PRODUCTS;
 
--- Count the total number of employees
+-- 7. Count the total number of employees
 SELECT COUNT(NID) AS TOTAL_EMPLOYEES FROM EMPLOYEE;
 
--- Show orders and shipping label details 
+-- 8. Show orders and shipping label details 
 SELECT O.ORDER_ID, SL.LABEL_ID, SL.TRACKING_NUMBER, SL.CARRIER
 FROM ORDERS AS O
 LEFT JOIN SHIPPING_LABELS AS SL ON O.ORDER_ID = SL.ORDER_ID;
 
--- Show each order ID along with its total price 
+-- 9. Show each order ID along with its total price 
 SELECT O.ORDER_ID, SUM(I.UNIT_PRICE*I.QUANTITY) AS TOTAL_PRICE FROM ORDERS AS O INNER JOIN ORDER_ITEMS AS I 
 ON O.ORDER_ID = I.ORDER_ID 
 GROUP BY ORDER_ID;
 
--- Find the supplier that supplies the highest number of products
+-- 10. Find the supplier that supplies the highest number of products
 SELECT S.SUP_ID, S.NAME FROM SUPPLIER AS S JOIN SUPPLY AS SY 
 ON S.SUP_ID = SY.SUP_ID 
 GROUP BY S.SUP_ID, S.NAME
 ORDER BY COUNT(SY.SUP_ID) DESC 
 LIMIT 1; 
 
--- Show employees and their trainer
+-- 11. Show employees and their trainer
 SELECT T.NID AS TRAINEE_NID, T.FNAME AS TRAINEE_FNAME, T.LNAME AS TRAINEE_LNAME,
        E.NID AS TRAINER_NID, E.FNAME AS TRAINER_FNAME, E.LNAME AS TRAINER_LNAME
 FROM EMPLOYEE AS T
