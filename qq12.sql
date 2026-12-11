@@ -1,3 +1,4 @@
+-- rank customers
 select t.CUSTOMER_ID , t.FNAME ,t.LNAME ,case 
 when t.no_oforders >= 5 then 'Gold'
 when t.no_oforders > 3 then 'Sliver'
